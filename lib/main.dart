@@ -21,14 +21,43 @@ class MyApp extends StatelessWidget {
           ],
         ),
 
-        body: ListView.separated(
-          itemBuilder: (context, index){
-            return CustomWidget();
-          },
-          separatorBuilder: (context, index){
-            return SizedBox(height: 20,);
-          },
-          itemCount: 50,
+        body: Column(
+          children: [
+            Text("Chat"),
+            SizedBox(
+              height: 70,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                itemBuilder: (context, index){
+                  return Column(
+                    children: [
+                      Icon(Icons.person),
+                      Text('Username')
+                    ],
+                  );
+                },
+                separatorBuilder: (context, index){
+                  return SizedBox(width: 20,);
+                },
+                itemCount: 50,
+              ),
+            ),
+          
+           SizedBox(
+              height: 200,
+              child: ListView.separated(
+                itemBuilder: (context, index){
+                  return CustomWidget();
+                },
+                separatorBuilder: (context, index){
+                  return SizedBox(height: 20,);
+                },
+                itemCount: 50,
+              ),
+            ),
+          
+          
+          ],
         ),
         // body: SingleChildScrollView(
         //   child: Column(
