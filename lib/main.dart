@@ -14,81 +14,77 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(
-          backgroundColor: Colors.blue,
-          leading: Icon(Icons.arrow_back),
-          title: Text("Home"),
           centerTitle: true,
+          title: Text('Task'),
           actions: [
-            Icon(Icons.check),
-            Icon(Icons.favorite),
-            Text('data')
+            Icon(Icons.search)
           ],
         ),
 
-
-        body: Column(
-          children: [
-            Text("Welcome"),
-            Center(
-              child: Container(
-                height: 200,
-                width: 200,
-                decoration: BoxDecoration(
-                  // color: Colors.blue,
-                  borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(20)
-                  ),
-                  border: Border(
-                    bottom: BorderSide(
-                      color: Colors.red,
-                      width: 5
-                    )
-                  ),
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [
-                      Colors.blue,
-                      Colors.blue,
-                      Colors.black
-                    ]),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.grey,
-                        blurRadius: 10,
-                        spreadRadius: 15,
-                        offset: Offset(0, -5)
-                      )
-                    ]
-                  // shape: BoxShape.circle
-                ),
-              alignment: Alignment.topCenter,
-              child: Icon(Icons.favorite),
-             
-              ),
-            )
-
-
-            // Row(
-            //   mainAxisAlignment: MainAxisAlignment.center,
-            //   children: [
-            //     Icon(Icons.check),
-            //     Column(
-            //       crossAxisAlignment: CrossAxisAlignment.start,
-            //       children: [
-            //         Text('Hi'),
-            //         Text('username@gmail.com'),
-            //       ],
-            //     ),
-            //     Icon(Icons.favorite)
-            //   ],
-            // )
-          ],
+        body: ListView.separated(
+          itemBuilder: (context, index){
+            return CustomWidget();
+          },
+          separatorBuilder: (context, index){
+            return SizedBox(height: 20,);
+          },
+          itemCount: 50,
         ),
-     
+        // body: SingleChildScrollView(
+        //   child: Column(
+        //     children: [
+        //       for(int i=0; i<10; i++)
+        //       CustomWidget(),
+        //    ],
+        //   ),
+        // ),
+
       ),
     );
   }
   
+}
+
+class CustomWidget extends StatelessWidget {
+  const CustomWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+              margin: const EdgeInsets.symmetric(horizontal: 15),
+              decoration: BoxDecoration(
+                border: Border.all(
+                  color: Colors.blue,
+                  width: 4
+                ),
+                borderRadius: BorderRadius.circular(15)
+              ),
+              padding: EdgeInsets.all(20),
+              child: Row(
+                children: [
+                  CircleAvatar(
+                    radius: 25,
+                    backgroundColor: Colors.amber,
+                  ),
+                  SizedBox(width: 20,),
+              
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('Hi'),
+                        Text('username username username username username',
+                        maxLines: 1, overflow: TextOverflow.ellipsis,),
+                      ],
+                    ),
+                  ),
+              
+              
+                  // Spacer(),
+                  Icon(Icons.check)
+                ],
+              ),              
+            );
+  }
 }
 
