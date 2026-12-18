@@ -11,6 +11,9 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(
+        fontFamily: 'Lexend_Deca'
+      ),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(
@@ -25,13 +28,22 @@ class MyApp extends StatelessWidget {
           children: [
             Text("Chat"),
             SizedBox(
-              height: 70,
+              height: 150,
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 itemBuilder: (context, index){
                   return Column(
                     children: [
-                      Icon(Icons.person),
+                      Container(
+                        height: 100,
+                        width: 100,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(20),
+                          image: DecorationImage(
+                            fit: BoxFit.cover,
+                            image: AssetImage('assets/images/GettyImages-1315607788 3 (5).png'))
+                        ),
+                      ),
                       Text('Username')
                     ],
                   );
@@ -43,18 +55,17 @@ class MyApp extends StatelessWidget {
               ),
             ),
           
-           SizedBox(
-              height: 200,
-              child: ListView.separated(
-                itemBuilder: (context, index){
-                  return CustomWidget();
-                },
-                separatorBuilder: (context, index){
-                  return SizedBox(height: 20,);
-                },
-                itemCount: 50,
-              ),
-            ),
+           Expanded(
+             child: ListView.separated(
+               itemBuilder: (context, index){
+                 return CustomWidget();
+               },
+               separatorBuilder: (context, index){
+                 return SizedBox(height: 20,);
+               },
+               itemCount: 50,
+             ),
+           ),
           
           
           ],
@@ -93,8 +104,11 @@ class CustomWidget extends StatelessWidget {
                 children: [
                   CircleAvatar(
                     radius: 25,
-                    backgroundColor: Colors.amber,
+                    backgroundImage: NetworkImage('https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/b9cd58102281863.5f32ee45da5ef.png',
+                    ),
                   ),
+                  // Image.network("https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/b9cd58102281863.5f32ee45da5ef.png",
+                  // height: 50, width: 50,),
                   SizedBox(width: 20,),
               
                   Expanded(
