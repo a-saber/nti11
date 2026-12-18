@@ -25,35 +25,67 @@ class MyApp extends StatelessWidget {
           ],
         ),
 
-        body: Container(
-          width: double.infinity,
-          color: Colors.blueGrey,
-          child: Row(
+
+        body: Column(
           children: [
-
-            // Text("Hello ", style: TextStyle(
-            //   fontSize: 50,
-            //   color: Colors.red,
-            //   fontWeight: FontWeight.w900,
-            //   decoration: TextDecoration.underline,
-            //   decorationThickness: 5,
-            //   decorationColor: Colors.blue,
-            //   decorationStyle: TextDecorationStyle.wavy
-            // ),),
-
-            Text('World'),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(Icons.check),
-                Text("data data data data")
-              ],
+            Text("Welcome"),
+            Center(
+              child: Container(
+                height: 200,
+                width: 200,
+                decoration: BoxDecoration(
+                  // color: Colors.blue,
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(20)
+                  ),
+                  border: Border(
+                    bottom: BorderSide(
+                      color: Colors.red,
+                      width: 5
+                    )
+                  ),
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      Colors.blue,
+                      Colors.blue,
+                      Colors.black
+                    ]),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.grey,
+                        blurRadius: 10,
+                        spreadRadius: 15,
+                        offset: Offset(0, -5)
+                      )
+                    ]
+                  // shape: BoxShape.circle
+                ),
+              alignment: Alignment.topCenter,
+              child: Icon(Icons.favorite),
+             
+              ),
             )
+
+
+            // Row(
+            //   mainAxisAlignment: MainAxisAlignment.center,
+            //   children: [
+            //     Icon(Icons.check),
+            //     Column(
+            //       crossAxisAlignment: CrossAxisAlignment.start,
+            //       children: [
+            //         Text('Hi'),
+            //         Text('username@gmail.com'),
+            //       ],
+            //     ),
+            //     Icon(Icons.favorite)
+            //   ],
+            // )
           ],
         ),
-      
-        )
+     
       ),
     );
   }
