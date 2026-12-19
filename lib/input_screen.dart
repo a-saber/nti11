@@ -13,7 +13,9 @@ class InputScreen extends StatefulWidget {
 }
 
 class _InputScreenState extends State<InputScreen> {
-  
+
+  bool isSecure = true;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -45,11 +47,15 @@ class _InputScreenState extends State<InputScreen> {
                   // showTimePicker(context: context, initialTime: TimeOfDay.now());
                   // print(selectedDate);
                 },
-                obscureText: true,
+                obscureText: isSecure,
                 obscuringCharacter: '*',
                 decoration: InputDecoration(
                   prefixIcon: Icon(Icons.email),
-                  suffixIcon: Icon(Icons.search),
+                  suffixIcon: IconButton(onPressed: (){
+                    setState(() {
+                      isSecure = !isSecure;
+                    });
+                  }, icon: Icon( isSecure? Icons.visibility: Icons.visibility_off)),
                   labelText: 'Email',
                 
                   hintText: 'Enter Your Email',
