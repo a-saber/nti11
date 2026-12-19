@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 void main() {
   runApp(MyApp());
@@ -55,17 +56,20 @@ class MyApp extends StatelessWidget {
               ),
             ),
           
-           Expanded(
-             child: ListView.separated(
-               itemBuilder: (context, index){
-                 return CustomWidget();
-               },
-               separatorBuilder: (context, index){
-                 return SizedBox(height: 20,);
-               },
-               itemCount: 50,
-             ),
-           ),
+            SvgPicture.asset("assets/images/OBJECTS012 (5).svg",
+            height: 100, width: 100,)
+
+          //  Expanded(
+          //    child: ListView.separated(
+          //      itemBuilder: (context, index){
+          //        return CustomWidget();
+          //      },
+          //      separatorBuilder: (context, index){
+          //        return SizedBox(height: 20,);
+          //      },
+          //      itemCount: 50,
+          //    ),
+          //  ),
           
           
           ],
