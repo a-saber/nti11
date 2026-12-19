@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
 
+var countries = [
+  "Egypt",
+  "USA",
+  'UAE'
+];
 class InputScreen extends StatelessWidget {
-  const InputScreen({super.key});
+   const InputScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -34,6 +39,8 @@ class InputScreen extends StatelessWidget {
                 // print(selectedDate);
               },
               decoration: InputDecoration(
+                prefixIcon: Icon(Icons.email),
+                suffixIcon: Icon(Icons.search),
                 labelText: 'Email',
               
                 hintText: 'Enter Your Email',
@@ -58,9 +65,94 @@ class InputScreen extends StatelessWidget {
                 disabledBorder: UnderlineInputBorder()
               ),
             )
+          ,
+            SizedBox(height: 20,),
+
+            DropdownButtonFormField(
+              items: countries.map(
+                (country)=> DropdownMenuItem(
+                  value: country,
+                  child: Text(country))
+              ).toList(),
+              // items: [
+              //   DropdownMenuItem(
+              //     value: 1,
+              //     child: Text('One')
+              //   ),
+              //   DropdownMenuItem(
+              //     value: 2,
+              //     child: Text('Two')
+              //   ),
+              // ], 
+              onChanged: (v) {
+                print("selected $v");
+              },
+
+              decoration: InputDecoration(
+                prefixIcon: Icon(Icons.email),
+                // suffixIcon: Icon(Icons.search),
+                labelText: 'Email',
+              
+                hintText: 'Enter Your Email',
+                hintStyle: TextStyle(
+                  color: Colors.blue
+                ),
+                filled: true,
+                fillColor: Colors.grey,
+                border: OutlineInputBorder(),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(20),
+                  borderSide: BorderSide(
+                    color: Colors.grey
+                  )
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(20),
+                  borderSide: BorderSide(
+                    color: Colors.blue
+                  )
+                ),
+                disabledBorder: UnderlineInputBorder()
+              ),
+           
+            )
+          ,
+
+          SizedBox(height: 20,),
+
+          MyCheckBox(),
+          
           ],
         ),
       ),
     );
   }
+}
+
+class MyCheckBox extends StatefulWidget{
+  @override
+  State<StatefulWidget> createState() {
+    return MyCheckBoxState();
+  }
+}
+
+class MyCheckBoxState extends State<StatefulWidget>{
+  
+    bool myCheckBox = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return CheckboxListTile(
+      checkColor: Colors.black,
+      activeColor: Colors.blue,
+      title: Text('Terms & Conditions'),
+      subtitle: Text('I have read and accepted'),
+      value: myCheckBox, onChanged: (newValue){
+            setState(() {
+              myCheckBox = newValue??false;
+            });
+            print(newValue);
+          });
+  }
+
 }
